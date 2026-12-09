@@ -1,11 +1,13 @@
 using CalamityMod.Items;
 using CalamityMod.Items.Materials;
+using CalamityMod.Projectiles.Boss;
 using CalamityMod.Rarities;
 using Microsoft.Xna.Framework;
 using RagnarokMod.Common.Configs;
 using RagnarokMod.Projectiles;
 using RagnarokMod.Projectiles.BardPro.Percussion;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -28,6 +30,7 @@ public class BlazingDrumBeat : BigInstrumentItemBase
     public override void SafeSetStaticDefaults()
     {
         Empowerments.AddInfo<MovementSpeed>(4);
+        Empowerments.AddInfo<JumpHeight>(3);
     }
 
     public override void SafeSetBardDefaults()
@@ -57,6 +60,8 @@ public class BlazingDrumBeat : BigInstrumentItemBase
         {
             Projectile.NewProjectile(source, position, velocity * bardHit, type, (int)(damage * 1.3f), knockback, player.whoAmI, level - 1, 0f, 0f);
             thoriumplayer.bardResource += 4;
+
+            SoundEngine.PlaySound(HolyBlast.ImpactSound, new Vector2?(player.Center), null);
         }
         else
         {

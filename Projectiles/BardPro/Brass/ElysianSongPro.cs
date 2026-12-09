@@ -38,6 +38,8 @@ namespace RagnarokMod.Projectiles.BardPro.Brass
         public override void AI()
         {
             Projectile.rotation = Projectile.velocity.ToRotation();
+
+            Lighting.AddLight(Projectile.Center, 1f, 0.3f, 0.3f);
         }
 
         public override void BardOnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

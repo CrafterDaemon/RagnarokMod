@@ -26,9 +26,9 @@ namespace RagnarokMod.Items.BardItems.Percussion
 
         public override void SetStaticDefaults()
         {
-            Empowerments.AddInfo<MovementSpeed>(4, 0);
-            Empowerments.AddInfo<FlightTime>(4, 0);
-            Empowerments.AddInfo<JumpHeight>(4, 0);
+            Empowerments.AddInfo<MovementSpeed>(6, 0);
+            Empowerments.AddInfo<FlightTime>(6, 0);
+            Empowerments.AddInfo<JumpHeight>(6, 0);
         }
 
         public override void SetBardDefaults()

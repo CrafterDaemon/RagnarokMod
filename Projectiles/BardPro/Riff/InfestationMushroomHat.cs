@@ -21,7 +21,7 @@ namespace RagnarokMod.Projectiles.BardPro.Riff
         public byte RiffType => RiffLoader.RiffType<InfestationRiff>();
 
         private int mushroomTimer = 0;
-        private const int MushroomInterval = 4;
+        private const int MushroomInterval = 8;
 
         public override void SetBardDefaults()
         {
@@ -92,7 +92,7 @@ namespace RagnarokMod.Projectiles.BardPro.Riff
                 Player owner = Main.player[Projectile.owner];
                 int damage = 1;
                 if (owner.GetThoriumPlayer() != null)
-                    damage = (int)(owner.HeldItem.damage * owner.GetTotalDamage(ThoriumDamageBase<BardDamage>.Instance).Additive * 0.5f);
+                    damage = (int)(owner.HeldItem.damage * owner.GetTotalDamage(ThoriumDamageBase<BardDamage>.Instance).Additive * 0.75f);
 
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), spawnPos, velocity,
                     ModContent.ProjectileType<InfestationMushroomRain>(), damage, 2f, Projectile.owner); 

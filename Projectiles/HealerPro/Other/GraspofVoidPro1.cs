@@ -58,6 +58,8 @@ namespace RagnarokMod.Projectiles.HealerPro.Other
             {
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), ((Entity)this.Projectile).Center.X, ((Entity)this.Projectile).Center.Y, (float)Main.rand.Next(-10, 10), (float)Main.rand.Next(-10, 10), num1, num2, 5f, this.Projectile.owner, 0.0f, 0.0f, 0.0f);
             }
+
+            Projectile.damage -= (int)(Projectile.damage / 10);
         }
     }
 }

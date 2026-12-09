@@ -60,6 +60,11 @@ namespace RagnarokMod.Projectiles.BardPro.Percussion
             }
             Projectile.frame = (int)Projectile.ai[1];
 
+            if (Projectile.ai[1] <= 4)
+            {
+                Lighting.AddLight(Projectile.Center, 2f, 0.6f, 0.6f);
+            }
+
             AdjustPlayerItemFrameValues(player);
         }
         public void AdjustPlayerPositionValues(Player player)

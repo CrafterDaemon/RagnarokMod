@@ -29,8 +29,10 @@ namespace RagnarokMod.Items.BardItems.Percussion
 
         public override void SetStaticDefaults()
         {
-            Empowerments.AddInfo<AttackSpeed>(3, 0);
-            Empowerments.AddInfo<LifeRegeneration>(3, 0);
+            Empowerments.AddInfo<AttackSpeed>(4, 0);
+            Empowerments.AddInfo<LifeRegeneration>(5, 0);
+            Empowerments.AddInfo<MovementSpeed>(5, 0);
+            Empowerments.AddInfo<FlightTime>(5, 0);
         }
 
         public override Vector2? HoldoutOffset()
@@ -40,7 +42,7 @@ namespace RagnarokMod.Items.BardItems.Percussion
 
         public override void SetBardDefaults()
         {
-            Item.damage = 2000;
+            Item.damage = 1500;
             InspirationCost = 2;
             Item.width = 30;
             Item.height = 30;

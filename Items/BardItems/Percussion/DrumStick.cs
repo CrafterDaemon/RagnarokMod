@@ -11,6 +11,7 @@ using CalamityMod.Items;
 using Terraria.Audio;
 using RagnarokMod.Items.BardItems.Percussion;
 using Microsoft.Xna.Framework;
+using ThoriumMod.Sounds;
 
 namespace RagnarokMod.Items.BardItems.Percussion;
 
@@ -23,6 +24,7 @@ public class DrumStick : BardItem
     public override void SetStaticDefaults()
     {
         Empowerments.AddInfo<MovementSpeed>(2);
+        Empowerments.AddInfo<JumpHeight>(2);
     }
 
     public override void SetBardDefaults()
@@ -47,8 +49,8 @@ public class DrumStick : BardItem
     public void TriggerMeleeHit(Player player, NPC target, NPC.HitInfo hit, int damageDone)
     {
         SoundEngine.PlaySound(Sounds.RagnarokModSounds.bonk, target.Center);
+        SoundEngine.PlaySound(ThoriumSounds.Snare_Drum, target.Center);
 
-        // Try Thorium projectile
         if (!ModLoader.TryGetMod("ThoriumMod", out Mod thorium))
             return;
 

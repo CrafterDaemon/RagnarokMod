@@ -29,7 +29,7 @@ namespace RagnarokMod.Items.BardItems.Electronic
 
         public override void SetStaticDefaults()
         {
-            Empowerments.AddInfo<EmpowermentProlongation>(4, 0);
+            Empowerments.AddInfo<EmpowermentProlongation>(5, 0);
         }
 
         public override void SetBardDefaults()

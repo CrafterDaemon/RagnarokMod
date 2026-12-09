@@ -43,7 +43,6 @@ namespace RagnarokMod.Projectiles.BardPro.Percussion
         }
         public override void AI()
         {
-
             if (++Projectile.frameCounter >= 5)
             {
                 Projectile.frameCounter = 0;
@@ -53,6 +52,7 @@ namespace RagnarokMod.Projectiles.BardPro.Percussion
             }
             Projectile.rotation = Projectile.velocity.ToRotation();
 
+            Lighting.AddLight(Projectile.Center, 1f, 0.3f, 0.3f);
         }
 
 
@@ -88,10 +88,12 @@ namespace RagnarokMod.Projectiles.BardPro.Percussion
         {
             SoundEngine.PlaySound(HolyBlast.ImpactSound, new Vector2?(Projectile.Center), null);
             Projectile.NewProjectile(Projectile.GetSource_FromThis(null), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<BellBlastBoom>(), (int)(Projectile.damage * 0.75f), 1f, Projectile.owner, 0f, 0f, 0f);
-            for (int j = 0; j < 10; j++)
+            for (int j = 0; j < 20; j++)
             {
-                Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.GemTopaz, Main.rand.Next(-4, 5), Main.rand.Next(-4, 5), 0, default, 1.25f).noGravity = true;
+                Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.GemTopaz, Main.rand.Next(-10, 10), Main.rand.Next(-10, 10), 0, default, 1.25f).noGravity = true;
             }
+
+
         }
 
     }
