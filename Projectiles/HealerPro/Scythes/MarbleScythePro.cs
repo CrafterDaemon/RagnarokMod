@@ -10,7 +10,7 @@ using Terraria.ID;
 
 namespace RagnarokMod.Projectiles.HealerPro.Scythes
 {
-    public class MarbleScythePro : ScythePro2
+    public class MarbleScythePro : ScythePro
     {
         public override void SafeSetStaticDefaults()
         {
@@ -32,11 +32,10 @@ namespace RagnarokMod.Projectiles.HealerPro.Scythes
             fadeOutTime = 10;
             fadeOutSpeed = 30;
             rotationSpeed = 0.25f;
-            scytheCount = 2;
             Projectile.Size = new Vector2(96f);
             dustOffset = new Vector2(-20f, 20f);
-            dustCount = 4;
             dustType = DustID.YellowTorch;
+            dustScale = 1.5f;
 
             Projectile.scale = 1.75f;
         }
@@ -53,12 +52,6 @@ namespace RagnarokMod.Projectiles.HealerPro.Scythes
                 float fadeProgress = 1f - (Projectile.timeLeft / 10f);
                 Projectile.alpha = (int)MathHelper.Lerp(50f, 255f, fadeProgress);
             }
-        }
-
-        public override void ModifyDust(Dust dust, Vector2 position, int scytheIndex)
-        {
-            dust.scale = 1.5f;
-            dust.noLight = true;
         }
 
         public override bool PreDraw(ref Color lightColor)

@@ -8,7 +8,7 @@ using ThoriumMod.Projectiles.Scythe;
 
 namespace RagnarokMod.Projectiles.HealerPro.Scythes
 {
-    public class BrimScythePro : ScythePro2
+    public class BrimScythePro : ScythePro
     {
         public override void SafeSetStaticDefaults()
         { }
@@ -26,7 +26,7 @@ namespace RagnarokMod.Projectiles.HealerPro.Scythes
             Projectile.idStaticNPCHitCooldown = 10;
             Projectile.DamageType = ThoriumDamageBase<HealerDamage>.Instance;
             rotationSpeed = 0.25f;
-            scytheCount = 2;
+            dustScale = 2;
             Projectile.Size = new Vector2(335, 335);
 
             /*
@@ -37,12 +37,6 @@ namespace RagnarokMod.Projectiles.HealerPro.Scythes
             fadeOutSpeed = 30;
             dustOffset = new Vector2(-280f, 40f);
             */
-        }
-
-        public override void ModifyDust(Dust dust, Vector2 position, int scytheIndex)
-        {
-            dust.scale = 2.0f;
-            dust.noLight = false;
         }
 
         public override bool PreDraw(ref Color lightColor)

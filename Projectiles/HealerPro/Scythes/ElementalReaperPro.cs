@@ -12,11 +12,14 @@ using ThoriumMod;
 using ThoriumMod.Projectiles.Scythe;
 using CalamityMod.Buffs.DamageOverTime;
 using Microsoft.Xna.Framework.Graphics;
+using RagnarokMod.Items.HealerItems.Scythes;
 
 namespace RagnarokMod.Projectiles.HealerPro.Scythes
 {
-    public class ElementalReaperPro : ScythePro2
+    public class ElementalReaperPro : ScythePro
     {
+        private int projectileTimer;
+
         public override void SafeSetStaticDefaults()
         {
         }
@@ -37,13 +40,54 @@ namespace RagnarokMod.Projectiles.HealerPro.Scythes
             fadeOutTime = 10;
             fadeOutSpeed = 30;
             rotationSpeed = 0.25f;
-            scytheCount = 2;
+            //scytheCount = 2;
             Projectile.Size = new Vector2(300, 300);
-            dustCount = 4;
+            //dustCount = 4;
             dustType = DustID.RainbowTorch;
             dustOffset = new Vector2(-80f, 0f);
 
         }
+
+        public override void SafeAI()
+        {
+            Player player = Main.player[Projectile.owner];
+
+            if (Projectile.owner != Main.myPlayer)
+                return;
+
+            if (player.dead || !player.active || !player.channel ||
+                player.noItems || player.CCed ||
+                player.HeldItem.type != ModContent.ItemType<ElementalReaper>())
+            {
+                return;
+            }
+
+            projectileTimer++;
+
+            int useTime = player.HeldItem.useTime * (Projectile.extraUpdates + 1);
+
+            if (projectileTimer < useTime)
+                return;
+
+            projectileTimer = 0;
+
+            Vector2[] velocities =
+            {new Vector2(10f, 0f),new Vector2(0f, 10f),new Vector2(-10f, 0f),new Vector2(0f, -10f)};
+
+            foreach (Vector2 spawnVelocity in velocities)
+            {
+                Projectile.NewProjectile(
+                    Projectile.GetSource_FromThis(),
+                    Projectile.Center,
+                    spawnVelocity,
+                    ModContent.ProjectileType<ElementalReaperPro2>(),
+                    Projectile.damage,
+                    Projectile.knockBack,
+                    Projectile.owner
+                );
+            }
+        }
+
         public override void SafeModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
             target.AddBuff(ModContent.BuffType<ElementalMix>(), 360);

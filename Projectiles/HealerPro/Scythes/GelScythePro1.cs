@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using RagnarokMod.Items.HealerItems.Scythes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,6 +17,8 @@ namespace RagnarokMod.Projectiles.HealerPro.Scythes
 {
     public class GelScythePro1 : ScythePro
     {
+        private int gelProjectileTimer;
+
         public override void SafeSetStaticDefaults()
         {
         }
@@ -36,27 +39,65 @@ namespace RagnarokMod.Projectiles.HealerPro.Scythes
             fadeOutTime = 10;
             fadeOutSpeed = 30;
             rotationSpeed = 0.25f;
-            scytheCount = 2;
             Projectile.Size = new Vector2(92f, 84f);
             Projectile.scale = 1.5f;
 
             dustOffset = new Vector2(-15f, 15f);
-            dustCount = 4;
-            dustType = DustID.t_Slime;
+            dustType = DustID.PinkSlime;
         }
 
         public override void SafeAI()
         {
-            if (Projectile.timeLeft <= 10)
-            {
-                float fadeProgress = 1f - (Projectile.timeLeft / 10f);
-                Projectile.alpha = (int)MathHelper.Lerp(50f, 255f, fadeProgress);
-            }
-        }
+            Player player = Main.player[Projectile.owner];
 
-        public override void ModifyDust(Dust dust, Vector2 position, int scytheIndex)
-        {
-            dust.color = new Color(255, 105, 180, 40);
+            if (Projectile.owner != Main.myPlayer)
+                return;
+
+            if (player.active && !player.dead &&
+                player.channel &&
+                !player.noItems &&
+                !player.CCed &&
+                player.HeldItem.type == ModContent.ItemType<JellySlicer>())
+            {
+                gelProjectileTimer++;
+
+                if (gelProjectileTimer >= player.HeldItem.useTime * 2)
+                {
+                    gelProjectileTimer = 0;
+
+                    Vector2 velocity2 = player.Center - Main.MouseWorld;
+                    Vector2 vel = velocity2.SafeNormalize(Vector2.UnitX);
+                    float multiplier = -14f;
+
+                    int count = 3;
+                    float spread = MathHelper.ToRadians(15f);
+
+                    for (int i = 0; i < count; i++)
+                    {
+                        float rotation = MathHelper.Lerp(
+                            -spread,
+                            spread,
+                            i / (float)(count - 1)
+                        );
+
+                        Vector2 perturbedSpeed = (vel * multiplier).RotatedBy(rotation);
+
+                        Projectile.NewProjectile(
+                            Projectile.GetSource_FromThis(),
+                            Projectile.Center,
+                            perturbedSpeed,
+                            ModContent.ProjectileType<GelScythePro2>(),
+                            Projectile.damage,
+                            Projectile.knockBack,
+                            Projectile.owner
+                        );
+                    }
+                }
+            }
+            else
+            {
+                gelProjectileTimer = 0;
+            }
         }
 
         public override bool PreDraw(ref Color lightColor)

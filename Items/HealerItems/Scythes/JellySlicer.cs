@@ -29,6 +29,10 @@ namespace RagnarokMod.Items.HealerItems.Scythes
             base.Item.rare = ItemRarityID.Orange;
             base.Item.shoot = ModContent.ProjectileType<GelScythePro1>();
             base.Item.shootSpeed = 0.1f;
+            base.Item.channel = true;
+            base.Item.autoReuse = true;
+            base.Item.useTime = 22;
+            base.Item.useAnimation = 22;
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
@@ -56,7 +60,7 @@ namespace RagnarokMod.Items.HealerItems.Scythes
                 );
             }
 
-            return false;
+            return true;
         }
 
         public override void AddRecipes()

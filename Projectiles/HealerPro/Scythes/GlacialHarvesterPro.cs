@@ -16,7 +16,7 @@ using ThoriumMod.Projectiles.Scythe;
 
 namespace RagnarokMod.Projectiles.HealerPro.Scythes
 {
-    public class GlacialHarvesterPro : ScythePro2
+    public class GlacialHarvesterPro : ScythePro
     {
         public Player player => Main.player[Projectile.owner];
         public override void SafeSetDefaults()
@@ -37,16 +37,13 @@ namespace RagnarokMod.Projectiles.HealerPro.Scythes
             fadeOutTime = 10;
             fadeOutSpeed = 30;
             rotationSpeed = 0.24f;
-            scytheCount = 2;
             Projectile.Size = new Vector2(100f, 100f);
             Projectile.scale = 2f;
             dustOffset = new Vector2(0f, 50f);
-            dustCount = 4;
             dustType = DustID.SnowBlock;
         }
-        public override void AI()
+        public override void SafeAI()
         {
-            base.AI();
             Projectile.timeLeft++;
             if (player.dead || !player.channel)
             {

@@ -41,6 +41,7 @@ namespace RagnarokMod.Items.HealerItems.Scythes
             Item.value = CalamityGlobalItem.RarityPinkBuyPrice;
             Item.rare = ItemRarityID.Pink;
             Item.shoot = ModContent.ProjectileType<BrimScythePro>();
+            Item.channel = true;
         }
 
 

@@ -42,9 +42,9 @@ namespace RagnarokMod.Utils
             {
                 foreach (var effect in RagnarokModPlayer.OnHealEffects)
                     effect(player, target);
-                if (thoriumPlayer.accForgottenCrossNecklace)
+                if (thoriumPlayer.accTheLostCross)
                 {
-                    target.AddBuff(ModContent.BuffType<ForgottenCrossNecklaceBuff>(), 900, false, false);
+                    target.AddBuff(ModContent.BuffType<TheLostCrossBuff>(), 900, false, false);
                 }
                 if (thoriumPlayer.setBlooming)
                 {

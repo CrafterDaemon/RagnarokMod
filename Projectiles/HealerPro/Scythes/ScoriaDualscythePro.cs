@@ -140,15 +140,8 @@ namespace RagnarokMod.Projectiles.HealerPro.Scythes
                     Dust val3 = Dust.NewDustPerfect(val2, num3, (Vector2)Vector2.Zero, 0, default(Color), 1f);
                     val3.noGravity = true;
                     val3.noLight = true;
-                    ModifyDust(Projectile, val3, val2, i);
                 }
             }
-        }
-
-        public void ModifyDust(Projectile Projectile, Dust dust, Vector2 position, int scytheIndex)
-        {
-            if (Projectile.ModProjectile is ScythePro scythePro)
-                scythePro.ModifyDust(dust, position, scytheIndex);
         }
     }
 }

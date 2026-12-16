@@ -30,18 +30,12 @@ namespace RagnarokMod.Projectiles.HealerPro.Scythes
             Projectile.DamageType = ThoriumDamageBase<HealerDamage>.Instance;
             rotationSpeed = 0.25f;
             Projectile.Size = new Vector2(800, 800);
-            dustCount = 1;
+            dustScale = 3f;
             dustType = 60;
             Projectile.light = 1f;
             fadeOutTime = 5;
             fadeOutSpeed = 60;
             dustOffset = new Vector2(-350f, 0f);
-        }
-
-        public override void ModifyDust(Dust dust, Vector2 position, int scytheIndex)
-        {
-            dust.scale = 3.0f;
-            dust.noLight = false;
         }
 
         public override void SafeOnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
